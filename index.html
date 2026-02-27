@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SHARDA ENGINEERING WORKSHOP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div id="nexus-bg"></div>
+    <!-- Splash Screen -->
+    <div id="splash-screen">
+        <div class="workshop-bg"></div>
+        <div class="splash-overlay"></div>
+        <div class="splash-content">
+            <!-- Master Combination: CAD Grid + Gears + Glass Shatter -->
+            <div class="cad-grid-master"></div>
+
+            <div class="gears-container">
+                <div class="gear gear-large"><i class="fas fa-cog"></i></div>
+                <div class="gear gear-medium"><i class="fas fa-cog"></i></div>
+                <div class="gear-spark"></div>
+            </div>
+
+            <div class="glass-shatter-container">
+                <div class="glass-shard shard-1"></div>
+                <div class="glass-shard shard-2"></div>
+                <div class="glass-shard shard-3"></div>
+                <div class="glass-shard shard-4"></div>
+            </div>
+
+            <h1 class="splash-title">SHARDA ENGINEERING WORKSHOP</h1>
+            <p class="splash-subtitle">ENGINEERING EXCELLENCE & PRECISION</p>
+            <p class="splash-attribution">Developed by AYAZ SHEIKH</p>
+            <p class="splash-attribution">9955887766</p>
+        </div>
+
+    </div>
+
+    <!-- Security PIN Modal -->
+    <div id="security-modal" class="ai-modal hidden" style="z-index: 9999;">
+        <div class="card card-body" style="max-width: 320px; text-align: center; position: relative;">
+            <div style="font-size: 3rem; color: var(--accent-teal); margin-bottom: 1rem;">
+                <i class="fas fa-user-lock"></i>
+            </div>
+            <h3 style="margin-bottom: 0.5rem;" id="pin-title">Security Check</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.875rem;" id="pin-desc">
+                Enter your 4-digit PIN to access settings.
+            </p>
+
+            <div class="pin-display" id="pin-display"
+                style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem;">
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+                <div class="pin-dot"></div>
+            </div>
+
+            <div class="pin-pad">
+                <button class="pin-btn" onclick="enterPin(1)">1</button>
+                <button class="pin-btn" onclick="enterPin(2)">2</button>
+                <button class="pin-btn" onclick="enterPin(3)">3</button>
+                <button class="pin-btn" onclick="enterPin(4)">4</button>
+                <button class="pin-btn" onclick="enterPin(5)">5</button>
+                <button class="pin-btn" onclick="enterPin(6)">6</button>
+                <button class="pin-btn" onclick="enterPin(7)">7</button>
+                <button class="pin-btn" onclick="enterPin(8)">8</button>
+                <button class="pin-btn" onclick="enterPin(9)">9</button>
+                <button class="pin-btn utility" onclick="closePinModal()" title="Cancel"><span
+                        style="font-size: 1rem; font-weight: 600;">Cancel</span></button>
+                <button class="pin-btn" onclick="enterPin(0)">0</button>
+                <button class="pin-btn utility" onclick="clearPin()" title="Clear"><i
+                        class="fas fa-backspace"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <div class="logo-circle" id="header-logo-settings" style="cursor: pointer;" title="Open Settings"><i
+                        class="fas fa-cog"></i></div>
+                <div class="logo-text">
+                    <h1>SHARDA ENGINEERING WORKSHOP</h1>
+                    <p class="splash-address">Plot No.3, Oppsite Of Subhedar Navnath School, Uday Nagar Road, Nagpur -
+                        440024</p>
+                    <p id="header-mobile" class="header-contact">Contact: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="header-actions">
+
+
+                <button class="btn btn-outline-primary" id="dashboard-nav-btn" onclick="showView('dashboard')">
+                    <i class="fas fa-tools"></i> Jobs
+                </button>
+
+                <!-- More Options Dropdown -->
+                <div class="dropdown" style="position: relative;">
+                    <button class="btn btn-outline-primary" id="more-btn">
+                        <i class="fas fa-ellipsis-v"></i> More
+                    </button>
+                    <div id="more-menu" class="dropdown-menu hidden">
+                        <button class="dropdown-item" id="reports-nav-btn" onclick="showView('reports')">
+                            <i class="fas fa-chart-line"></i> Reports & Analytics
+                        </button>
+                        <button class="dropdown-item" id="ai-nav-btn" onclick="toggleAssistant()">
+                            <i class="fas fa-robot"></i> AI Assistant
+                        </button>
+                        <button class="dropdown-item" id="inv-nav-btn" onclick="showView('inventory')">
+                            <i class="fas fa-boxes"></i> Inventory
+                        </button>
+                        <button class="dropdown-item" id="exp-nav-btn" onclick="showView('expenses')">
+                            <i class="fas fa-receipt"></i> Expenses
+                        </button>
+                        <button class="dropdown-item" id="cust-nav-btn" onclick="showView('customers')">
+                            <i class="fas fa-users"></i> Customers
+                        </button>
+                        <button class="dropdown-item" id="staff-mode-btn" onclick="toggleStaffMode()">
+                            <i class="fas fa-user-shield"></i> Staff Mode
+                        </button>
+                        <button class="dropdown-item" id="dark-mode-toggle">
+                            <i class="fas fa-moon"></i> Dark Mode
+                        </button>
+                        <div class="dropdown-item" style="padding: 0 1rem; gap: 0;">
+                            <i class="fas fa-globe"
+                                style="width: 20px; text-align: center; color: var(--accent-teal);"></i>
+                            <select id="settings-lang"
+                                style="border: none; background: transparent; width: 100%; padding: 0.75rem 0.5rem; cursor: pointer; color: var(--text-primary); font-weight: 500;">
+                                <option value="en">English</option>
+                                <option value="hi">Hindi</option>
+                                <option value="mr">Marathi</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="add-job-btn" class="btn btn-primary"><i class="fas fa-plus"></i> New job</button>
+                <button id="install-app-btn" class="btn hidden" style="background:var(--accent); color:white;"><i
+                        class="fas fa-download"></i>
+                    App</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view">
+                <div class="view-header">
+                    <div class="view-label">Dashboard</div>
+                    <h2 class="view-title">Recent Jobs</h2>
+                    <div class="search-box" style="margin-top: 1rem; position: relative;">
+                        <i class="fas fa-search"
+                            style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary);"></i>
+                        <input type="text" id="job-search" placeholder="Search by vehicle number..."
+                            style="padding-left: 2.5rem;">
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="view-label">Total Jobs</div>
+                        <div id="total-jobs-count" class="stat-value">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="view-label">Revenue</div>
+                        <div id="total-revenue" class="stat-value" style="color: var(--accent-teal);">₹0</div>
+                    </div>
+                    <div class="card">
+                        <div class="view-label">Shop Expenses</div>
+                        <div id="total-expenses" class="stat-value" style="color: var(--accent-red);">₹0</div>
+                    </div>
+                    <div class="card">
+                        <div class="view-label">Net Profit</div>
+                        <div id="net-profit" class="stat-value" style="color: #16a34a;">₹0</div>
+                    </div>
+                </div>
+
+                <div class="charts-container"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    <div class="card card-body">
+                        <h3>Monthly Revenue</h3>
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                    <div class="card card-body">
+                        <h3>Vehicle Types</h3>
+                        <canvas id="vehicleChart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+
+                <div id="jobs-list" class="jobs-list">
+                    <!-- Cards will be injected here -->
+                </div>
+            </section>
+
+            <!-- Job Details / Edit View -->
+            <section id="job-form-view" class="view hidden">
+                <div class="view-header"
+                    style="display: flex; justify-content: space-between; align-items: start; gap: 1rem;">
+                    <div>
+                        <div class="view-label">JOB</div>
+                        <h2 class="view-title" id="form-hero-title">Vehicle MH14 TR 9090</h2>
+                        <p class="view-desc">Review parts, charges, GST and total. Use edit mode to update everything in
+                            one pass.</p>
+                    </div>
+                    <div class="action-row" style="display: flex; gap: 0.5rem;">
+                        <button id="back-btn" class="btn"><i class="fas fa-chevron-left"></i> Back</button>
+                        <button id="edit-mode-btn" class="btn"><i class="fas fa-pen"></i> Edit</button>
+                        <button id="save-job-btn" class="btn btn-primary"
+                            onclick="document.getElementById('job-form').requestSubmit()"><i class="fas fa-save"></i>
+                            Save</button>
+                        <button id="whatsapp-btn" class="btn"
+                            style="background-color:#25D366; color:white; border:none;" title="Send on WhatsApp"><i
+                                class="fab fa-whatsapp"></i></button>
+                        <button id="delete-job-btn" class="btn btn-ghost-red"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+
+                <div class="info-bar">
+                    <div class="info-left">
+                        <span id="vehicle-icon-pill"><i class="fas fa-truck-moving"></i></span>
+                        <span id="vehicle-no-pill" style="font-weight: 700;">Vehicle No: MH14 TR 9090</span>
+                        <span id="gst-pill" class="badge badge-success">GST enabled</span>
+                    </div>
+                    <div>
+                        <span style="color: var(--text-secondary);">Total:</span>
+                        <span id="pill-total" style="font-weight: 800; margin-left: 0.5rem;">₹0.00</span>
+                    </div>
+                </div>
+
+                <div class="form-layout">
+                    <!-- Left: Details -->
+                    <div class="form-main">
+                        <form id="job-form">
+                            <div class="card card-body">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Garage / Customer Name</label>
+                                        <input type="text" id="customerName" placeholder="e.g. Raju Auto / John Doe">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mobile Number</label>
+                                        <input type="text" id="mobileNo" placeholder="e.g. 9876543210">
+                                    </div>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Vehicle type</label>
+                                        <select id="vehicleTypeSelect">
+                                            <option value="Bike">Bike</option>
+                                            <option value="Car">Car</option>
+                                            <option value="Truck">Truck</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Vehicle no</label>
+                                        <input type="text" id="vehicleNo" placeholder="MH31 TR 0000">
+                                    </div>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Delivery Date</label>
+                                        <input type="date" id="deliveryDate">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Service charge (Rs.)</label>
+                                        <input type="number" id="serviceCharge" value="0">
+                                    </div>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Labour charge (Rs.)</label>
+                                        <input type="number" id="labourCharge" value="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Job Status</label>
+                                        <select id="jobStatus">
+                                            <option value="Received">📥 Received</option>
+                                            <option value="Machining">⚙️ Machining</option>
+                                            <option value="Ready">✅ Ready for Delivery</option>
+                                            <option value="Delivered">🚚 Delivered</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Payment Method</label>
+                                        <select id="paymentMethod">
+                                            <option value="Cash">💵 Cash</option>
+                                            <option value="UPI">📱 UPI / QR</option>
+                                            <option value="Bank">🏦 Bank Transfer</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label>Technician / Staff</label>
+                                        <input type="text" id="technicianName" placeholder="Worker Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Apply GST</label>
+                                        <div class="switch-container">
+                                            <label class="switch">
+                                                <input type="checkbox" id="gstToggle">
+                                                <span class="slider"></span>
+                                            </label>
+                                            <input type="number" id="gstRate" value="12"
+                                                style="width: 90px; margin-left: auto; text-align: center; padding: 0.5rem 0.25rem;">
+                                            <span style="color: var(--text-secondary); margin-left: 0.5rem;">%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div
+                                        style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                                        <label style="margin-bottom:0;">Notes</label>
+                                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                                            <select id="notes-lang" class="lang-select">
+                                                <option value="en-IN">English</option>
+                                                <option value="hi-IN">Hindi ➔ Eng</option>
+                                                <option value="mr-IN">Marathi ➔ Eng</option>
+                                            </select>
+                                            <button type="button" id="notes-mic-btn" class="btn-icon-sm"
+                                                title="Speak to type"><i class="fas fa-microphone"></i></button>
+                                        </div>
+                                    </div>
+                                    <textarea id="jobNotes" rows="4"
+                                        placeholder="Suspension work... (Click mic to dictate)"></textarea>
+                                </div>
+
+                                <div
+                                    style="margin-top: 2.5rem; border-top: 1px solid var(--border); padding-top: 2rem;">
+                                    <div
+                                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem;">
+                                        <div>
+                                            <h3 style="font-size: 1.125rem; font-weight: 700;">Parts & Inventory</h3>
+                                            <p style="font-size: 0.8125rem; color: var(--text-secondary);">Add multiple
+                                                parts with qty + unit price. Subtotal updates live.</p>
+                                        </div>
+                                        <button type="button" id="add-part-btn" class="btn"><i class="fas fa-plus"></i>
+                                            Add
+                                            part</button>
+                                    </div>
+                                    <div id="parts-container">
+                                        <!-- Parts list -->
+                                    </div>
+                                    <div class="parts-footer-card"
+                                        style="margin-top: 2rem; background: #fafafa; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+                                        <div>
+                                            <div class="view-label" style="margin-bottom: 0.25rem;">Parts subtotal</div>
+                                            <div id="current-parts-subtotal"
+                                                style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary);">
+                                                ₹0.00</div>
+                                        </div>
+                                        <div
+                                            style="font-size: 0.8125rem; color: var(--text-secondary); max-width: 300px; text-align: right;">
+                                            Tip: Keep unit prices as per inventory for faster billing.
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: Summary -->
+                    <div class="form-sidebar">
+                        <div class="card totals-card">
+                            <div class="total-header">
+                                <h3 style="font-size: 1.125rem;">Totals</h3>
+                                <span class="badge badge-success">Final</span>
+                            </div>
+                            <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 2rem;">Live
+                                estimate. If backend returns totals, we show them as "Final".</p>
+
+                            <div class="line-item">
+                                <span>Parts subtotal</span>
+                                <span id="summary-parts-total">₹0.00</span>
+                            </div>
+                            <div class="line-item">
+                                <span>Service charge</span>
+                                <span id="summary-service-charge">₹0.00</span>
+                            </div>
+                            <div class="line-item">
+                                <span>Labour charge</span>
+                                <span id="summary-labour-charge">₹0.00</span>
+                            </div>
+                            <div class="line-item"
+                                style="margin-top: 1rem; color: var(--text-primary); font-weight: 600;">
+                                <span>Sub total</span>
+                                <span id="summary-subtotal">₹0.00</span>
+                            </div>
+                            <div class="line-item">
+                                <span id="summary-gst-label">GST (12.00%)</span>
+                                <span id="summary-gst">₹0.00</span>
+                            </div>
+                            <div class="line-item final">
+                                <span>Total</span>
+                                <span id="summary-total">₹0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="card card-body">
+                            <h3
+                                style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem; text-transform: uppercase;">
+                                Actions</h3>
+
+                            <!-- Payment Status Section -->
+                            <div
+                                style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(0,0,0,0.02); border-radius: var(--radius-md); border: 1px solid var(--border);">
+                                <label
+                                    style="display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase;">Payment
+                                    Received?</label>
+                                <button type="button" id="payment-status-toggle" onclick="togglePaymentStatus()"
+                                    style="width: 100%; padding: 0.75rem; border: none; border-radius: 0.75rem; background: #f43f5e; color: white; cursor: pointer; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                    <i class="fas fa-times-circle"></i> Not Received
+                                </button>
+                                <div id="payment-timestamp"
+                                    style="display: none; margin-top: 0.5rem; font-size: 0.7rem; color: #10b981; text-align: center; font-weight: 600;">
+                                    <i class="fas fa-clock"></i> <span id="payment-time"></span>
+                                </div>
+                            </div>
+
+
+                            <div class="card card-body qr-container hidden" id="job-qr-section"
+                                style="text-align: center; margin-bottom: 0.75rem; padding: 1.5rem;">
+                                <h3
+                                    style="font-size: 0.8125rem; color: var(--text-secondary); margin-bottom: 0.5rem; text-transform: uppercase;">
+                                    UPI Payment QR</h3>
+                                <img id="upi-qr-img" src="" alt="UPI QR"
+                                    style="width: 150px; height: 150px; margin: 0 auto 0.5rem; display: block;">
+                                <p style="font-size: 0.75rem; color: var(--text-soft);" id="upi-id-display"></p>
+                            </div>
+                            <button id="whatsapp-btn" class="btn full-width"
+                                style="margin-bottom: 0.75rem; justify-content: center; background: #25D366; color: white; border: none;">
+                                <i class="fab fa-whatsapp"></i> Share on WhatsApp
+                            </button>
+                            <button id="download-pdf-btn" class="btn full-width"
+                                style="margin-bottom: 0.75rem; justify-content: center;"><i class="fas fa-file-pdf"></i>
+                                Download Invoice</button>
+                            <button id="refresh-data-btn" class="btn full-width"
+                                style="margin-bottom: 0.75rem; justify-content: center;"><i class="fas fa-sync"></i>
+                                Refresh View</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory View -->
+            <section id="inventory-view" class="view hidden">
+                <div class="view-header">
+                    <div class="view-label">Management</div>
+                    <h2 class="view-title">Services & Rate Card</h2>
+                    <p class="view-desc">Manage standard rates for machining works (Boring, Facing, etc).</p>
+                </div>
+
+                <div class="card card-body">
+                    <div class="form-grid"
+                        style="margin-bottom: 2rem; align-items: end; grid-template-columns: 1fr 1fr auto;">
+                        <div class="form-group" style="margin:0;">
+                            <label>Item Name</label>
+                            <input type="text" id="inv-name" placeholder="Item Name">
+                        </div>
+                        <div class="form-group" style="margin:0;">
+                            <label>Default Price (₹)</label>
+                            <input type="number" id="inv-price" placeholder="0">
+                        </div>
+                        <button id="add-inv-btn" class="btn btn-primary" style="height: 42px;"><i
+                                class="fas fa-plus"></i> Add Item</button>
+                    </div>
+
+                    <div id="inventory-list">
+                        <!-- Inventory Items -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Expenses View -->
+            <section id="expenses-view" class="view hidden">
+                <div class="view-header">
+                    <div class="view-label">Financials</div>
+                    <h2 class="view-title">Shop Expenses</h2>
+                    <p class="view-desc">Track overheads like rent, electricity, tools, and salaries.</p>
+                </div>
+
+                <div class="card card-body">
+                    <div class="form-grid"
+                        style="margin-bottom: 2rem; align-items: end; grid-template-columns: 1fr 1fr 1fr auto;">
+                        <div class="form-group" style="margin:0;">
+                            <label>Expense Name</label>
+                            <input type="text" id="exp-name" placeholder="e.g. Electricity Bill">
+                        </div>
+                        <div class="form-group" style="margin:0;">
+                            <label>Amount (₹)</label>
+                            <input type="number" id="exp-amount" placeholder="0">
+                        </div>
+                        <div class="form-group" style="margin:0;">
+                            <label>Category</label>
+                            <select id="exp-category">
+                                <option value="BILLS">Bills & Rent</option>
+                                <option value="TOOLS">Tools & Parts</option>
+                                <option value="SALARY">Staff Salaries</option>
+                                <option value="OTHER">Other</option>
+                            </select>
+                        </div>
+                        <button id="add-exp-btn" class="btn btn-primary" style="height: 42px;"><i
+                                class="fas fa-plus"></i> Add</button>
+                    </div>
+
+                    <div id="expenses-list">
+                        <!-- Expense Items -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customers View -->
+            <section id="customers-view" class="view hidden">
+                <div class="view-header">
+                    <div class="view-label">CRM</div>
+                    <h2 class="view-title">Customer Directory</h2>
+                    <p class="view-desc">History of all garages and individual customers you've served.</p>
+                </div>
+
+                <div class="card card-body">
+                    <div id="customers-list">
+                        <!-- Customer Items -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings-view" class="view hidden">
+                <div class="view-header">
+                    <div class="view-label">Configuration</div>
+                    <h2 class="view-title">Settings</h2>
+                    <p class="view-desc">Set your default business details and tax rates here.</p>
+                </div>
+
+                <div class="card card-body" style="max-width: 600px;">
+                    <div class="form-group">
+                        <label>Garage Name</label>
+                        <input type="text" id="settings-garage-name" placeholder="SHARDA ENGINEERING WORKSHOP">
+                    </div>
+                    <div class="form-group">
+                        <label>Default GST %</label>
+                        <input type="number" id="settings-default-gst" value="12">
+                    </div>
+                    <div class="form-group">
+                        <label>Mobile Number (Header)</label>
+                        <input type="text" id="settings-mobile" placeholder="+91 98765 43210">
+                    </div>
+                    <div class="form-group">
+                        <label>UPI ID (for QR Code)</label>
+                        <input type="text" id="settings-upi" placeholder="garagename@upi">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Security</label>
+                        <button class="btn btn-outline-danger full-width" onclick="viewSecurityLogs()">
+                            <i class="fas fa-shield-alt"></i> View Security Audit Logs
+                        </button>
+                    </div>
+
+                    <button id="save-settings-btn" class="btn btn-primary full-width" style="margin-top: 1rem;"><i
+                            class="fas fa-save"></i> Save Settings</button>
+                    <button class="btn full-width" style="margin-top: 0.5rem;" onclick="showView('dashboard')"><i
+                            class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                </div>
+            </section>
+
+            <!-- Reports View -->
+            <section id="reports-view" class="view hidden">
+                <div class="view-header">
+                    <div class="view-label">Analytics</div>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+                        <div>
+                            <h2 class="view-title">Performance Reports</h2>
+                            <p class="view-desc">Technician efficiency, revenue analysis, and forecasting.</p>
+                        </div>
+                        <div class="report-filters" style="display: flex; gap: 0.5rem; align-items: center;">
+                            <select id="report-month" style="width: auto; min-width: 120px; height: 42px;">
+                                <option value="all">All Time</option>
+                            </select>
+                            <button id="download-pl-btn" class="btn btn-outline-primary" style="height: 42px;">
+                                <i class="fas fa-file-invoice-dollar"></i> Export P&L
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="card">
+                        <div class="view-label">Selected Monthly Revenue</div>
+                        <div id="report-revenue" class="stat-value" style="color: var(--accent-teal);">₹0</div>
+                    </div>
+                    <div class="card">
+                        <div class="view-label">Selected Monthly Expenses</div>
+                        <div id="report-expenses" class="stat-value" style="color: var(--accent-red);">₹0</div>
+                    </div>
+                    <div class="card">
+                        <div class="view-label">Balance / Profit</div>
+                        <div id="report-profit" class="stat-value" style="color: #16a34a;">₹0</div>
+                    </div>
+                    <div class="card"
+                        style="background: linear-gradient(135deg, var(--accent-teal) 0%, #06b6d4 100%); color: white; border: none;">
+                        <div class="view-label" style="color: rgba(255,255,255,0.8);">Forecast (Next Month)</div>
+                        <div id="report-forecast" class="stat-value">₹0</div>
+                        <p style="font-size: 0.7rem; opacity: 0.8; margin-top: 0.25rem;">Based on 3-month growth trend
+                        </p>
+                    </div>
+                </div>
+
+                <div class="charts-container"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    <div class="card card-body">
+                        <h3>Technician Performance (Revenue)</h3>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Who is
+                            generating the most billing?</p>
+                        <canvas id="techPerformanceChart"></canvas>
+                    </div>
+                    <div class="card card-body">
+                        <h3>Revenue vs Expenses Comparison</h3>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Monthly
+                            financial health check.</p>
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <h3 style="margin-bottom: 1.5rem;">Technician Efficiency Summary</h3>
+                        <div style="overflow-x: auto;">
+                            <table class="report-table" style="width: 100%; border-collapse: collapse;">
+                                <thead>
+                                    <tr style="border-bottom: 2px solid var(--border); text-align: left;">
+                                        <th style="padding: 1rem 0.5rem;">Technician Name</th>
+                                        <th style="padding: 1rem 0.5rem;">Jobs Completed</th>
+                                        <th style="padding: 1rem 0.5rem;">Total Revenue</th>
+                                        <th style="padding: 1rem 0.5rem;">Avg. Ticket Size</th>
+                                        <th style="padding: 1rem 0.5rem;">Share %</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tech-summary-list">
+                                    <!-- Technician summary rows injected here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        </main>
+
+        <div id="toast" class="toast hidden"></div>
+
+        <!-- Security Logs Modal -->
+        <div id="security-logs-modal" class="ai-modal hidden" style="z-index: 9998;">
+            <div class="card card-body"
+                style="max-width: 500px; width: 90%; max-height: 80vh; overflow: hidden; display: flex; flex-direction: column;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                    <h3><i class="fas fa-history"></i> Audit Trail</h3>
+                    <button class="btn-icon-circle"
+                        onclick="document.getElementById('security-logs-modal').classList.add('hidden')"><i
+                            class="fas fa-times"></i></button>
+                </div>
+                <div id="security-logs-list" style="overflow-y: auto; flex-grow: 1; padding-right: 0.5rem;">
+                    <!-- Logs injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Assistant Modal -->
+        <div id="ai-modal" class="ai-modal hidden">
+            <div class="ai-content">
+                <div class="ai-header">
+                    <h3><i class="fas fa-robot"></i> Smart Shop Assistant</h3>
+                    <button class="close-btn" onclick="toggleAssistant()"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="chat-area" id="ai-chat-area">
+                    <div class="message bot-message">
+                        Hello! I'm your shop assistant. Ask me about revenue, recent jobs, or inventory.
+                    </div>
+                </div>
+                <div class="chat-input-row">
+                    <select id="ai-lang" class="lang-select" style="max-width: 80px;">
+                        <option value="en-IN">EN</option>
+                        <option value="hi-IN">HI➔EN</option>
+                        <option value="mr-IN">MR➔EN</option>
+                    </select>
+                    <button id="ai-mic-btn" class="btn-icon-circle"><i class="fas fa-microphone"></i></button>
+                    <input type="text" id="ai-input" placeholder="Ask something... (e.g. 'Unpaid jobs')">
+                    <button id="ai-send-btn" class="btn-icon-circle send"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+            <!-- Command Palette (Ctrl+K) -->
+            <div id="command-palette" class="ai-modal hidden">
+                <div class="palette-content">
+                    <div class="palette-header">
+                        <i class="fas fa-terminal"></i>
+                        <input type="text" id="palette-input"
+                            placeholder="Type a command (e.g. 'new job', 'mh12', 'reports')...">
+                    </div>
+                    <div id="palette-results" class="palette-results">
+                        <!-- Search results will appear here -->
+                    </div>
+                    <div class="palette-footer">
+                        <span><kbd>ESC</kbd> to close</span>
+                        <span><kbd>ENTER</kbd> to select</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Firebase SDKs -->
+        <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+        <script src="app.js"></script>
+        <script>
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js');
+            }
+        </script>
+        <!-- Mobile Radial Menu (Elite Nav) -->
+        <div class="radial-nav-container">
+            <div id="radial-menu" class="radial-menu hidden">
+                <button onclick="showView('dashboard'); toggleRadialMenu();" class="radial-item" style="--i:1;"><i
+                        class="fas fa-th-large"></i></button>
+                <button onclick="showView('form'); toggleRadialMenu();" class="radial-item" style="--i:2;"><i
+                        class="fas fa-plus"></i></button>
+                <button onclick="toggleAssistant(); toggleRadialMenu();" class="radial-item" style="--i:3;"><i
+                        class="fas fa-robot"></i></button>
+                <button onclick="showView('inventory'); toggleRadialMenu();" class="radial-item" style="--i:4;"><i
+                        class="fas fa-boxes"></i></button>
+                <button onclick="showView('reports'); toggleRadialMenu();" class="radial-item" style="--i:5;"><i
+                        class="fas fa-chart-line"></i></button>
+            </div>
+            <button id="radial-toggle" class="radial-toggle" onclick="toggleRadialMenu()">
+                <i class="fas fa-cog gear-spin"></i>
+            </button>
+        </div>
+
+        <nav class="mobile-nav-old hidden">
+            <button onclick="showView('dashboard')" class="nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </button>
+            <button onclick="showView('form')" class="nav-item">
+                <div class="nav-extra-btn">
+                    <i class="fas fa-plus"></i>
+                </div>
+            </button>
+            <button onclick="toggleAssistant()" class="nav-item">
+                <i class="fas fa-robot"></i>
+                <span>Assistant</span>
+            </button>
+        </nav>
+</body>
+
+</html>
